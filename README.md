@@ -50,7 +50,7 @@ Chart::Gnuplot is a Raku naive bindings for gnuplot. Chart::Gnuplot runs `gnuplo
 INSTALLATION
 ------------
 
-By default, the installer downloads and builds gnuplot from source and installs it under `~/.p6chart-gnuplot`. If you already have gnuplot installed (or want to skip the source build), set the `RAKU_CHART_GNUPLOT_NO_BUNDLE` environment variable before installing:
+By default, the installer downloads and builds gnuplot 6.0.6 from source and installs it under `~/.p6chart-gnuplot`. If you already have gnuplot installed (or want to skip the source build), set the `RAKU_CHART_GNUPLOT_NO_BUNDLE` environment variable before installing:
 
     RAKU_CHART_GNUPLOT_NO_BUNDLE=1 zef install Chart::Gnuplot
 
