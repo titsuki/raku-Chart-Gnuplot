@@ -33,10 +33,10 @@ class Chart::Gnuplot::CustomBuilder:ver<0.0.24> is Distribution::Builder::MakeFr
             { module => "Zef::Service::Shell::curl" },
         ];
         my $fetcher      = Zef::Fetch.new(:backends(@fetch-backends));
-        my $uri          = 'https://downloads.sourceforge.net/project/gnuplot/gnuplot/6.0.3/gnuplot-6.0.3.tar.gz';
-        my $archive-file = "gnuplot-6.0.3.tar.gz".IO.e
-        ?? "gnuplot-6.0.3.tar.gz"
-        !! $fetcher.fetch(Candidate.new(:$uri), "gnuplot-6.0.3.tar.gz");
+        my $uri          = 'https://downloads.sourceforge.net/project/gnuplot/gnuplot/6.0.6/gnuplot-6.0.6.tar.gz';
+        my $archive-file = "gnuplot-6.0.6.tar.gz".IO.e
+        ?? "gnuplot-6.0.6.tar.gz"
+        !! $fetcher.fetch(Candidate.new(:$uri), "gnuplot-6.0.6.tar.gz");
 
         my @extract-backends = [
             { module => "Zef::Service::Shell::tar" },
@@ -44,7 +44,7 @@ class Chart::Gnuplot::CustomBuilder:ver<0.0.24> is Distribution::Builder::MakeFr
         ];
         my $extractor = Zef::Extract.new(:backends(@extract-backends));
         my $extract-dir = $extractor.extract(Candidate.new(:uri($archive-file)), $*CWD);
-        chdir("gnuplot-6.0.3");
+        chdir("gnuplot-6.0.6");
         shell("./configure --prefix=$prefix --with-latex --with-texdir={$prefix}/share/texmf/tex/latex/gnuplot --without-qt --without-x");
         shell("make");
         shell("make install");
